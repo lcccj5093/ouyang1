@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="一个精美的俄罗斯方块游戏，在浏览器中享受经典的方块消除乐趣">
+    <title>俄罗斯方块 - 经典街机游戏</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-animation">
+        <div class="falling-block"></div>
+        <div class="falling-block"></div>
+        <div class="falling-block"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="game-title">
+                <span class="title-glow">势必拿下金龙</span>
+            </h1>
+        </header>
+
+        <div class="game-wrapper">
+            <!-- Left Panel: Stats -->
+            <div class="side-panel left-panel">
+                <div class="panel-card">
+                    <h2 class="panel-title">统计</h2>
+                    <div class="stat-item">
+                        <span class="stat-label">得分</span>
+                        <span class="stat-value" id="score">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">等级</span>
+                        <span class="stat-value" id="level">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">消除行数</span>
+                        <span class="stat-value" id="lines">0</span>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <h2 class="panel-title">最高分</h2>
+                    <div class="high-score" id="highScore">0</div>
+                </div>
+            </div>
+
+            <!-- Main Game Area -->
+            <div class="game-container">
+                <div class="game-board-wrapper">
+                    <canvas id="gameCanvas" width="300" height="600"></canvas>
+                    <div class="game-overlay" id="gameOverlay">
+                        <div class="overlay-content">
+                            <h2 class="overlay-title" id="overlayTitle">准备开始</h2>
+                            <p class="overlay-message" id="overlayMessage">按回车键开始游戏</p>
+                            <button class="btn-primary" id="startButton">开始游戏</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Controls & Next -->
+            <div class="side-panel right-panel">
+                <div class="panel-card">
+                    <button class="btn-secondary" id="restartButton">重新开始</button>
+                </div>
+
+                <div class="panel-card">
+                    <h2 class="panel-title">下一个</h2>
+                    <div class="next-piece-container">
+                        <canvas id="nextCanvas" width="150" height="150"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <h2 class="panel-title">操作说明</h2>
+                    <div class="controls-list">
+                        <div class="control-item">
+                            <span class="key-icon">←</span>
+                            <span class="key-label">左移</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key-icon">→</span>
+                            <span class="key-label">右移</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key-icon">↓</span>
+                            <span class="key-label">加速下降</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key-icon">↑</span>
+                            <span class="key-label">旋转</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key-icon">空格</span>
+                            <span class="key-label">快速下降</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key-icon">回车</span>
+                            <span class="key-label">暂停/继续</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
